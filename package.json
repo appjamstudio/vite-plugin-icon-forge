@@ -54,7 +54,8 @@
     "dev": "tsup --watch src",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "release": "bumpp && npm publish"
+    "release": "bumpp && npm publish",
+    "test": "vitest run"
   },
   "keywords": [
     "vite-plugin",
