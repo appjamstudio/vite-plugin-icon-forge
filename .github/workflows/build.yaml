@@ -8,6 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
+        with:
+          runtime: node@26
+          cache: true
       - run: pnpm install
       - run: pnpm run test
       - run: pnpm run build
