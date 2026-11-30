@@ -1,28 +1,11 @@
 import { promises as fs } from 'node:fs';
 
-import type { Config } from '@svgr/core';
 import { camelCase, upperFirst } from 'lodash-es';
 import path from 'path';
 import { Plugin, transformWithOxc } from 'vite';
 
-type PluginOptions = {
-  iconsDirectory?: string;
-  svgrOptions?: Config;
-  iconSuffix?: string;
-  iconPrefix?: string;
-};
-
-type IconInfo = {
-  name: string;
-  componentName: string;
-  relativePath: string;
-  absolutePath: string;
-};
-
-type DirectoryInfo = {
-  path: string;
-  icons: IconInfo[];
-};
+import { sortIcons } from './sort-icons';
+import { DirectoryInfo, IconInfo, PluginOptions } from './types';
 
 const SVGR_SEARCH_STRING = '?icon-forge';
 
@@ -203,8 +186,11 @@ function generateBarrelContent(icons: IconInfo[], directoryPath: string, iconsRo
 // Do not edit manually - this file is regenerated when SVGs change
 //
 // Usage:
-// import { ${icons[0]?.componentName || 'Icon'} } from '${fullImportPath}';
+// import { 'ExampleIcon' } from '${fullImportPath}';
 `;
+
+  // Sort icons alphabetically by component name
+  sortIcons(icons);
 
   // Generate exports
   const exports = icons.map(icon =>
