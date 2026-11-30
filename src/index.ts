@@ -186,7 +186,7 @@ function generateBarrelContent(icons: IconInfo[], directoryPath: string, iconsRo
 // Do not edit manually - this file is regenerated when SVGs change
 //
 // Usage:
-// import { 'ExampleIcon' } from '${fullImportPath}';
+// import { ExampleIcon } from '${fullImportPath}';
 `;
 
   // Sort icons alphabetically by component name
