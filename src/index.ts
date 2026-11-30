@@ -1,9 +1,9 @@
 import { promises as fs } from 'node:fs';
 
-import { camelCase, upperFirst } from 'lodash-es';
 import path from 'path';
 import { Plugin, transformWithOxc } from 'vite';
 
+import { makeComponentName } from './make-component-name';
 import { sortIcons } from './sort-icons';
 import { DirectoryInfo, IconInfo, PluginOptions } from './types';
 
@@ -140,7 +140,7 @@ async function scanDirectoriesForSvgs(iconsPath: string, iconPrefix: string, ico
 
         if (item.isFile() && path.extname(item.name) === '.svg') {
           const iconName = path.parse(item.name).name;
-          const componentName = makeComponentName(iconName, iconPrefix, iconSuffix);
+          const componentName = makeComponentName(iconPrefix, iconName, iconSuffix);
 
           icons.push({
             name: item.name,
@@ -159,7 +159,7 @@ async function scanDirectoriesForSvgs(iconsPath: string, iconPrefix: string, ico
         });
       }
 
-      // Recursively scan sub-directories
+      // Recursively scan subdirectories
       for (const item of items) {
         if (item.isDirectory()) {
           await scanDirectory(path.join(directoryPath, item.name));
@@ -198,14 +198,4 @@ function generateBarrelContent(icons: IconInfo[], directoryPath: string, iconsRo
   ).join('\n');
 
   return header + '\n' + exports + '\n';
-}
-
-function pascalCase(str: string) {
-  return (upperFirst(camelCase(str)));
-}
-
-function makeComponentName(...args: string[]) {
-  const parts = [...args];
-
-  return parts.map(pascalCase).join('');
 }
